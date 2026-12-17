@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>JS Exam Lab — тренажёр экзамена</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">JS<span>/</span></div><div><b>EXAM LAB</b><small>PREPARATION SYSTEM</small></div></div>
+    <div class="side-label">ОБУЧЕНИЕ</div>
+    <button class="nav active" data-view="dashboard"><span>◫</span> Обзор</button>
+    <button class="nav" data-view="exam"><span>▤</span> Пробный экзамен <i>40</i></button>
+    <button class="nav" data-view="learn"><span>⌁</span> Все вопросы <i>160</i></button>
+    <button class="nav" data-view="mistakes"><span>↻</span> Работа над ошибками</button>
+    <button class="nav" data-view="unseen"><span>◷</span> Не отвеченные</button>
+    <div class="side-label side-label-gap">АНАЛИТИКА</div>
+    <button class="nav" data-view="statistics"><span>▥</span> Статистика</button>
+    <div class="sidebar-bottom">
+      <div class="sync-dot"></div><span>Прогресс сохраняется локально</span>
+      <button class="reset-link" id="resetProgress">Сбросить прогресс</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow" id="eyebrow">ПАНЕЛЬ ПОДГОТОВКИ</div><h1 id="pageTitle">Твой экзамен под контролем</h1></div>
+      <div class="top-right"><span class="live-pill"><span></span> OFFLINE READY</span><div class="avatar">JS</div></div>
+    </header>
+    <section id="view-dashboard" class="view active">
+      <div class="hero">
+        <div class="hero-copy"><div class="hero-kicker">ПОДГОТОВКА К ЭКЗАМЕНУ · 160 ВОПРОСОВ</div><h2>Знания решают.<br><em>Проверь готовность.</em></h2><p>Тренируйся на вопросах из экзаменационного файла. Система запоминает прогресс и показывает слабые темы.</p><button class="primary-btn" id="startExam">Начать экзамен <span>→</span></button></div>
+        <div class="hero-graphic"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="code-card"><div class="code-top"><span></span><span></span><span></span><small>exam.js</small></div><div class="code-lines"><b>const</b> <strong>ready</strong> = <i>true</i>;<br><b>if</b> (ready) {<br>&nbsp;&nbsp;startExam();<br>}<div class="cursor"></div></div></div><div class="graphic-tag">160 <small>QUESTIONS</small></div></div>
+      </div>
+      <div class="section-head"><div><div class="eyebrow">ТЕКУЩИЙ ПРОГРЕСС</div><h3>Твоя статистика</h3></div><span class="muted" id="lastActivity">Пока нет попыток</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Отвечено вопросов</span><b class="stat-icon blue">✓</b></div><strong id="answeredCount">0<span> / 160</span></strong><div class="progress"><i id="answeredBar"></i></div><small>Уникальные вопросы с ответом</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Правильные ответы</span><b class="stat-icon green">↗</b></div><strong id="correctCount">0</strong><div class="progress"><i id="correctBar" class="green-fill"></i></div><small id="accuracyText">Точность: 0%</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Ошибки</span><b class="stat-icon red">!</b></div><strong id="wrongCount">0</strong><div class="progress"><i id="wrongBar" class="red-fill"></i></div><small>Вопросы для повторения</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Осталось изучить</span><b class="stat-icon amber">◷</b></div><strong id="unansweredCount">160</strong><div class="progress"><i id="unansweredBar" class="amber-fill"></i></div><small>Ещё не было ответа</small></article>
+      </div>
+      <div class="lower-grid">
+        <article class="panel readiness"><div class="panel-head"><div><div class="eyebrow">ОЦЕНКА ПОДГОТОВКИ</div><h3>Шанс сдать экзамен</h3></div><span class="info-tag">ОЦЕНКА</span></div><div class="readiness-body"><div class="gauge" id="gauge"><div><strong id="chance">—%</strong><small>готовность</small></div></div><div class="readiness-text"><b id="chanceLabel">Пока недостаточно данных</b><p id="chanceDesc">Пройди несколько тестов, чтобы получить ориентировочную оценку готовности.</p><div class="mini-legend"><span><i class="dot green-dot"></i> Правильно</span><span><i class="dot red-dot"></i> Ошибки</span></div></div></div><div class="note">Прогноз ориентировочный, не гарантия результата. Он учитывает точность и охват банка вопросов.</div></article>
+        <article class="panel"><div class="panel-head"><div><div class="eyebrow">ПОСЛЕДНИЕ РЕЗУЛЬТАТЫ</div><h3>История экзаменов</h3></div><button class="text-btn" data-go="statistics">Все результаты →</button></div><div id="recentAttempts" class="attempt-list"><div class="empty-state">Здесь появятся результаты пробных экзаменов.</div></div></article>
+      </div>
+      <div class="section-head topic-heading"><div><div class="eyebrow">СТРУКТУРА БАНКА</div><h3>Темы экзамена</h3></div><span class="muted">8 тематических блоков</span></div>
+      <div id="topicGrid" class="topic-grid"></div>
+    </section>
+
+    <section id="view-exam" class="view">
+      <div id="examSetup" class="panel setup-panel"><div class="eyebrow">РЕЖИМ ЭКЗАМЕНА</div><h2>Пробный экзамен</h2><p>40 случайных вопросов из полного банка. В конце увидишь результат, ошибки и ответы, которые нужно повторить.</p><div class="setup-options"><div><b>40</b><span>вопросов</span></div><div><b>40 мин</b><span>лимит времени</span></div><div><b>1 ответ</b><span>на каждый вопрос</span></div></div><label class="toggle-row"><input type="checkbox" id="timerToggle" checked><span class="toggle"></span><span><b>Включить таймер</b><small>Экзамен автоматически завершится по истечении времени</small></span></label><button class="primary-btn" id="beginExam">Начать тестирование <span>→</span></button></div>
+      <div id="examArea" class="exam-layout hidden">
+        <div class="exam-main panel"><div class="exam-meta"><span class="question-counter" id="examCounter">ВОПРОС 01 / 40</span><span class="timer" id="timer">40:00</span></div><div class="exam-progress"><i id="examProgress"></i></div><div class="question-topic" id="examTopic"></div><h2 class="question-title" id="examQuestion"></h2><div class="answer-list" id="examAnswers"></div><div class="exam-controls"><button class="secondary-btn" id="prevQuestion">← Назад</button><span id="answeredInExam">0 из 40 отвечено</span><button class="primary-btn" id="nextQuestion">Далее →</button></div></div>
+        <aside class="panel question-nav"><b>Навигация</b><p>Нажми на номер, чтобы перейти к вопросу.</p><div id="questionDots" class="question-dots"></div><div class="nav-legend"><span><i class="legend-current"></i> Текущий</span><span><i class="legend-done"></i> Отвечен</span><span><i class="legend-empty"></i> Пустой</span></div><button class="finish-btn" id="finishExam">Завершить экзамен</button></aside>
+      </div>
+      <div id="examResult" class="panel result-panel hidden"></div>
+    </section>
+
+    <section id="view-learn" class="view"><div class="toolbar"><div><div class="eyebrow">ПОЛНЫЙ БАНК</div><h2>Все 160 вопросов</h2><p>Отвечай в своём темпе. После выбора сразу увидишь правильный ответ.</p></div><select id="topicFilter"><option value="all">Все темы</option></select></div><div class="learn-layout"><div class="panel learn-card"><div class="learn-meta"><span id="learnCounter">ВОПРОС 1 / 160</span><span id="learnStatus" class="status-pill">НОВЫЙ</span></div><div class="question-topic" id="learnTopic"></div><h2 class="question-title" id="learnQuestion"></h2><div class="answer-list" id="learnAnswers"></div><div id="learnFeedback" class="feedback hidden"></div><div class="learn-controls"><button class="secondary-btn" id="learnPrev">← Предыдущий</button><button class="secondary-btn" id="learnNext">Следующий →</button></div></div><aside class="panel learn-side"><b>Прогресс обучения</b><div class="big-progress"><strong id="learnProgressPct">0%</strong><span>изучено</span></div><div class="progress"><i id="learnProgressBar"></i></div><div class="learn-side-stats"><div><b id="learnCorrect">0</b><span>Правильно</span></div><div><b id="learnWrong">0</b><span>Ошибки</span></div><div><b id="learnNew">160</b><span>Новые</span></div></div><button class="text-btn" id="randomLearn">Случайный вопрос ↗</button></aside></div></section>
+
+    <section id="view-mistakes" class="view"><div class="toolbar"><div><div class="eyebrow">ЗАКРЕПЛЕНИЕ</div><h2>Работа над ошибками</h2><p>Повтори вопросы, в которых ошибался. Правильный ответ засчитывается повторно.</p></div><button class="primary-btn" id="startMistakes">Начать повторение →</button></div><div id="mistakeSummary" class="summary-strip"></div><div id="mistakeList" class="review-list"></div></section>
+    <section id="view-unseen" class="view"><div class="toolbar"><div><div class="eyebrow">ЕЩЁ НЕ ИЗУЧЕНО</div><h2>Не отвеченные вопросы</h2><p>Вопросы, на которые ты ещё не давал ответ в режиме обучения или экзамена.</p></div><button class="primary-btn" id="startUnseen">Изучить случайные →</button></div><div id="unseenSummary" class="summary-strip"></div><div id="unseenList" class="review-list"></div></section>
+    <section id="view-statistics" class="view"><div class="toolbar"><div><div class="eyebrow">АНАЛИТИКА РЕЗУЛЬТАТОВ</div><h2>Статистика подготовки</h2><p>Объективная картина сильных и слабых сторон.</p></div><button class="secondary-btn" id="exportData">Экспорт прогресса ↓</button></div><div class="stats-grid stats-grid-wide"><article class="stat-card"><div class="stat-top"><span>Общая точность</span><b class="stat-icon blue">%</b></div><strong id="statAccuracy">0%</strong><small>По последнему ответу на каждый вопрос</small></article><article class="stat-card"><div class="stat-top"><span>Изучено</span><b class="stat-icon green">✓</b></div><strong id="statSeen">0 / 160</strong><small>Вопросов с сохранённым результатом</small></article><article class="stat-card"><div class="stat-top"><span>Сдано экзаменов</span><b class="stat-icon amber">▤</b></div><strong id="statExams">0</strong><small>Результаты в истории</small></article><article class="stat-card"><div class="stat-top"><span>Лучшая попытка</span><b class="stat-icon green">★</b></div><strong id="statBest">—</strong><small>Из 40 вопросов</small></article></div><div class="panel"><div class="panel-head"><div><div class="eyebrow">ПО ТЕМАМ</div><h3>Уровень знаний</h3></div></div><div id="topicStats" class="topic-stats"></div></div><div class="panel history-panel"><div class="panel-head"><div><div class="eyebrow">ИСТОРИЯ</div><h3>Все попытки</h3></div></div><div id="allAttempts" class="attempt-list"></div></div></section>
+    <footer>JS EXAM LAB <span>·</span> Локальное хранение данных <span>·</span> Основано на предоставленном экзаменационном PDF</footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="questions.js"></script><script src="app.js"></script>
+</body></html>
